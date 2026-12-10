@@ -22,6 +22,17 @@ from app.time_utils import format_vn_datetime, now_vn_naive
 router = APIRouter(tags=["Webhook & Chatbot"])
 
 
+@router.get("/api/zalo/webhook")
+def zalo_webhook_health_ping() -> dict[str, Any]:
+    """Respond HTTP 200 OK to Zalo Developers Webhook URL reachability checks."""
+    return {
+        "ok": True,
+        "status": "ready",
+        "oa_id": settings.zalo_oa_id,
+        "received_at_vn": format_vn_datetime(now_vn_naive()),
+    }
+
+
 @router.post("/api/zalo/webhook")
 async def zalo_webhook(
     request: Request,
@@ -29,15 +40,27 @@ async def zalo_webhook(
     db: Session = Depends(get_db),
 ) -> dict[str, Any]:
     raw_body = await request.body()
+    if not raw_body or not raw_body.strip():
+        return {
+            "ok": True,
+            "event_name": "ping",
+            "received_at_vn": format_vn_datetime(now_vn_naive()),
+        }
     try:
         payload: dict[str, Any] = json.loads(raw_body.decode("utf-8"))
     except Exception as exc:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="JSON payload không hợp lệ") from exc
 
+    event_name = str(payload.get("event_name") or "").strip()
+    if not event_name and not x_zevent_signature:
+        return {
+            "ok": True,
+            "event_name": "ping",
+            "received_at_vn": format_vn_datetime(now_vn_naive()),
+        }
+
     if not verify_zalo_webhook_signature(raw_body, x_zevent_signature, payload):
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Chữ ký X-ZEvent-Signature không hợp lệ")
-
-    event_name = str(payload.get("event_name") or "").strip()
     sender = payload.get("sender") or payload.get("follower") or {}
     zalo_user_id = str(sender.get("id") or payload.get("user_id") or "unknown_user")
     sender_name = str(sender.get("name") or payload.get("sender_name") or f"Zalo User {zalo_user_id[-4:]}")
