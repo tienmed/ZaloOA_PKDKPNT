@@ -1,0 +1,20 @@
+{
+  "0": "app.js",
+  "1": "mapping_service.py",
+  "2": "now_vn_naive",
+  "3": "oa_direct_service.py",
+  "4": "User",
+  "5": "time_utils.py",
+  "6": "mapping_router.py",
+  "7": "ai_local.py",
+  "8": "test_gateway.py",
+  "9": "config.py",
+  "10": "qr_service.py",
+  "11": "Phần 2: Checklist Cấu Hình Zalo Developers & Zalo Cloud (ZCA)",
+  "12": "conftest.py",
+  "16": "Zalo OA Gateway — Y tế & Dược phẩm",
+  "19": "zalo_oa_gateway_rules.md",
+  "20": "tests/__init__.py",
+  "21": "install_autostart_24x7.ps1",
+  "22": "start_gateway.ps1"
+}

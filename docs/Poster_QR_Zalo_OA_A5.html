@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Poster A5 QR Zalo OA — Cơ sở Y tế &amp; Dược phẩm</title>
+  <style>
+    @page {
+      size: 148mm 210mm;
+      margin: 0;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 148mm;
+      height: 210mm;
+      overflow: hidden;
+      font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+      background: #0b4f8c;
+      color: #0f172a;
+    }
+
+    .poster {
+      position: relative;
+      width: 148mm;
+      height: 210mm;
+      background: linear-gradient(155deg, #0068ff 0%, #0284c7 34%, #0d9488 72%, #0f766e 100%);
+      padding: 7mm 8mm 6mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    /* Vibrant decorative background shapes */
+    .blob-1 {
+      position: absolute;
+      top: -22mm;
+      right: -18mm;
+      width: 68mm;
+      height: 68mm;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(250, 204, 21, 0.34) 0%, rgba(250, 204, 21, 0) 70%);
+      pointer-events: none;
+    }
+    .blob-2 {
+      position: absolute;
+      bottom: 24mm;
+      left: -24mm;
+      width: 74mm;
+      height: 74mm;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.32) 0%, rgba(56, 189, 248, 0) 70%);
+      pointer-events: none;
+    }
+    .blob-3 {
+      position: absolute;
+      top: 56mm;
+      right: -16mm;
+      width: 48mm;
+      height: 48mm;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(244, 114, 182, 0.22) 0%, rgba(244, 114, 182, 0) 70%);
+      pointer-events: none;
+    }
+    .dot-grid {
+      position: absolute;
+      top: 10mm;
+      left: 7mm;
+      width: 24mm;
+      height: 16mm;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.28) 1.2px, transparent 1.2px);
+      background-size: 4mm 4mm;
+      pointer-events: none;
+    }
+
+    /* Header */
+    .header {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      color: #ffffff;
+    }
+    .top-badges {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 2.5mm;
+      margin-bottom: 3mm;
+    }
+    .facility-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.5mm;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      color: #ffffff;
+      font-size: 8.5pt;
+      font-weight: 700;
+      padding: 1.4mm 4mm;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+    .promo-ribbon {
+      display: inline-flex;
+      align-items: center;
+      background: linear-gradient(90deg, #f59e0b 0%, #f97316 100%);
+      color: #ffffff;
+      font-size: 8pt;
+      font-weight: 800;
+      padding: 1.4mm 3.6mm;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+      box-shadow: 0 2px 8px rgba(249, 115, 22, 0.45);
+    }
+    .headline {
+      margin: 0 0 1.8mm;
+      font-size: 16.5pt;
+      font-weight: 900;
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      text-shadow: 0 2px 8px rgba(15, 23, 42, 0.26);
+    }
+    .subtext {
+      margin: 0 auto;
+      max-width: 122mm;
+      font-size: 8.8pt;
+      line-height: 1.35;
+      color: rgba(255, 255, 255, 0.94);
+      font-weight: 500;
+    }
+
+    /* Main white centerpiece card */
+    .main-card {
+      position: relative;
+      z-index: 2;
+      background: #ffffff;
+      border-radius: 6mm;
+      padding: 4.8mm 5.5mm 4.6mm;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.24);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3.4mm;
+    }
+
+    .scan-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.8mm;
+      background: linear-gradient(90deg, #0068ff 0%, #0ea5e9 100%);
+      color: #ffffff;
+      font-size: 8.8pt;
+      font-weight: 800;
+      padding: 1.6mm 5mm;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      box-shadow: 0 3px 10px rgba(0, 104, 255, 0.28);
+    }
+
+    /* Scanner frame around QR */
+    .qr-scanner-wrap {
+      position: relative;
+      padding: 3.2mm;
+      background: #ffffff;
+      border-radius: 4.5mm;
+      border: 1.5px solid #e2e8f0;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+    .corner {
+      position: absolute;
+      width: 6.5mm;
+      height: 6.5mm;
+      border-color: #0068ff;
+      border-style: solid;
+    }
+    .c-tl { top: -1.5px; left: -1.5px; border-width: 3px 0 0 3px; border-top-left-radius: 4.5mm; border-color: #0068ff; }
+    .c-tr { top: -1.5px; right: -1.5px; border-width: 3px 3px 0 0; border-top-right-radius: 4.5mm; border-color: #0d9488; }
+    .c-bl { bottom: -1.5px; left: -1.5px; border-width: 0 0 3px 3px; border-bottom-left-radius: 4.5mm; border-color: #f97316; }
+    .c-br { bottom: -1.5px; right: -1.5px; border-width: 0 3px 3px 0; border-bottom-right-radius: 4.5mm; border-color: #0068ff; }
+
+    .qr-img {
+      display: block;
+      width: 56mm;
+      height: 56mm;
+    }
+
+    .oa-link-pill {
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: #0369a1;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      padding: 1mm 3.8mm;
+      border-radius: 999px;
+    }
+
+    /* 3 vibrant benefit chips */
+    .benefits-row {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.2mm;
+    }
+    .benefit-chip {
+      border-radius: 3mm;
+      padding: 2.2mm 2mm;
+      text-align: center;
+      font-size: 7.8pt;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .b-blue {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1d4ed8;
+    }
+    .b-teal {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      color: #0f766e;
+    }
+    .b-amber {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #b45309;
+    }
+    .benefit-icon {
+      display: block;
+      font-size: 12pt;
+      margin-bottom: 0.6mm;
+    }
+
+    /* 2-Step guide */
+    .steps-box {
+      width: 100%;
+      background: linear-gradient(135deg, #f8fafc 0%, #f0fdfa 100%);
+      border: 1.2px solid #cbd5e1;
+      border-radius: 3.8mm;
+      padding: 3mm 3.6mm;
+      display: flex;
+      flex-direction: column;
+      gap: 2.2mm;
+    }
+    .steps-title {
+      font-size: 8.2pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #0f766e;
+      margin: 0;
+    }
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 2.6mm;
+      font-size: 8.6pt;
+      line-height: 1.32;
+      color: #0f172a;
+    }
+    .step-num {
+      width: 6.2mm;
+      height: 6.2mm;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9pt;
+      font-weight: 900;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+    .s1 {
+      background: linear-gradient(135deg, #0068ff 0%, #0284c7 100%);
+      box-shadow: 0 2px 6px rgba(0, 104, 255, 0.35);
+    }
+    .s2 {
+      background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+      box-shadow: 0 2px 6px rgba(249, 115, 22, 0.35);
+    }
+    .highlight-tag {
+      background: #fef3c7;
+      color: #9a3412;
+      font-weight: 800;
+      padding: 0.3mm 1.5mm;
+      border-radius: 1.2mm;
+    }
+
+    /* Footer */
+    .footer {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2.6mm 4mm;
+      background: rgba(15, 23, 42, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 3.5mm;
+      color: #ffffff;
+      font-size: 8.4pt;
+    }
+    .footer-hotline {
+      display: flex;
+      align-items: center;
+      gap: 1.6mm;
+      font-weight: 700;
+    }
+    .hotline-num {
+      color: #fde047;
+      font-size: 10pt;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+    }
+    .footer-oa {
+      text-align: right;
+      font-size: 7.8pt;
+      color: rgba(255, 255, 255, 0.9);
+    }
+    .footer-oa strong {
+      display: block;
+      font-size: 8.3pt;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <div class="poster">
+    <div class="blob-1"></div>
+    <div class="blob-2"></div>
+    <div class="blob-3"></div>
+    <div class="dot-grid"></div>
+
+    <header class="header">
+      <div class="top-badges">
+        <span class="facility-pill">✚ Cơ sở Y tế &amp; Dược phẩm</span>
+        <span class="promo-ribbon">★ MIỄN PHÍ 100% • CHỈ 2 CHẠM</span>
+      </div>
+      <h1 class="headline">QUÉT MÃ QUAN TÂM ZALO OA PHÒNG KHÁM</h1>
+      <p class="subtext">Nhận lịch hẹn khám, kết quả xét nghiệm &amp; hỗ trợ CSKH miễn phí (0đ) ngay trên Zalo.</p>
+    </header>
+
+    <main class="main-card">
+      <div class="scan-cta">📱 MỞ ZALO QUÉT MÃ NGAY TẠI ĐÂY</div>
+
+      <div class="qr-scanner-wrap">
+        <span class="corner c-tl"></span>
+        <span class="corner c-tr"></span>
+        <span class="corner c-bl"></span>
+        <span class="corner c-br"></span>
+        <img class="qr-img" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzOTAiIGhlaWdodD0iMzkwIiBjbGFzcz0ic2Vnbm8iPjxnIHRyYW5zZm9ybT0ic2NhbGUoMTApIj48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMCAwaDM5djM5aC0zOXoiLz48cGF0aCBjbGFzcz0icXJsaW5lIiBzdHJva2U9IiMwZjE3MmEiIGQ9Ik0zIDMuNWg3bTIgMGgxbTEgMGgxbTMgMGg0bTIgMGgybTEgMGgxbTEgMGg3bS0zMyAxaDFtNSAwaDFtMiAwaDNtMSAwaDRtMiAwaDJtMSAwaDFtMSAwaDFtMSAwaDFtNSAwaDFtLTMzIDFoMW0xIDBoM20xIDBoMW0xIDBoMW0xIDBoNG0zIDBoMW0xIDBoMW0xIDBoMW0xIDBoMm0xIDBoMW0xIDBoM20xIDBoMW0tMzMgMWgxbTEgMGgzbTEgMGgxbTEgMGgxbTEgMGgxbTIgMGgzbTUgMGgzbTIgMGgxbTEgMGgzbTEgMGgxbS0zMyAxaDFtMSAwaDNtMSAwaDFtMiAwaDRtNCAwaDFtMiAwaDJtMiAwaDFtMSAwaDFtMSAwaDNtMSAwaDFtLTMzIDFoMW01IDBoMW0yIDBoMm0xIDBoMm0xIDBoMW0xIDBoM20xIDBoM20yIDBoMW01IDBoMW0tMzMgMWg3bTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGg3bS0yMyAxaDNtMSAwaDFtMSAwaDJtMSAwaDJtMSAwaDFtLTIwIDFoMm0xIDBoMm0xIDBoM20xIDBoMW0yIDBoNW0xIDBoMW02IDBoMm0tMzAgMWgxbTUgMGgxbTQgMGgybTEgMGgxbTEgMGgxbTUgMGgzbTEgMGg0bS0zMCAxaDNtMSAwaDVtMyAwaDJtMyAwaDFtMyAwaDRtMSAwaDFtMiAwaDNtLTMxIDFoM20yIDBoNG0zIDBoMm0zIDBoMm0xIDBoMm0xIDBoNm0xIDBoMW0tMzIgMWgxbTQgMGgybTMgMGgxbTEgMGgxbTEgMGgxbTEgMGgybTEgMGgxbTEgMGg1bTQgMGgxbS0zMSAxaDJtMiAwaDFtMiAwaDNtMiAwaDRtMSAwaDZtMSAwaDFtMyAwaDNtLTMxIDFoMW0xIDBoMm0xIDBoM20yIDBoM20yIDBoMW0zIDBoMW00IDBoMW0yIDBoMW0tMjkgMWgxbTIgMGgxbTMgMGgxbTEgMGgxbTIgMGgzbTMgMGgybTYgMGgxbTEgMGgxbTEgMGgxbS0zMSAxaDVtMSAwaDFtMiAwaDJtMSAwaDNtMSAwaDFtMSAwaDNtNSAwaDFtMSAwaDFtMyAwaDFtLTMzIDFoNG0xIDBoMW0xIDBoMW0xIDBoMm0yIDBoMW0xIDBoMm0xIDBoMm0xIDBoMm0xIDBoM20xIDBoMm0xIDBoMm0tMzIgMWgybTMgMGgzbTQgMGgxbTMgMGgybTQgMGgxbTEgMGg4bS0zMCAxaDFtMSAwaDFtNiAwaDNtMiAwaDFtMSAwaDJtMSAwaDNtMSAwaDFtMiAwaDRtLTMzIDFoNG0xIDBoM20xIDBoMW0yIDBoMm0zIDBoMm0xIDBoMW0xIDBoMW0yIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0tMzIgMWgybTEgMGgxbTQgMGgxbTMgMGgzbTIgMGgybTEgMGgybTEgMGgzbTEgMGgybTEgMGgybS0zMiAxaDFtMSAwaDJtMSAwaDVtMyAwaDFtMyAwaDFtMSAwaDFtMSAwaDFtMSAwaDJtMSAwaDJtMiAwaDFtMSAwaDFtLTMzIDFoMW0yIDBoMm0zIDBoMW0xIDBoNm0zIDBoMW0yIDBoMW00IDBoMW0yIDBoMW0xIDBoMW0tMzMgMWgzbTEgMGg0bTEgMGgxbTEgMGg2bTMgMGgxbTEgMGg4bTEgMGgybS0yNSAxaDJtMyAwaDNtMiAwaDdtMyAwaDFtMSAwaDFtLTMxIDFoN20xIDBoMW0yIDBoMm0xIDBoMm0yIDBoMm0xIDBoNG0xIDBoMW0xIDBoM20tMzEgMWgxbTUgMGgxbTIgMGgxbTEgMGgxbTEgMGgxbTEgMGgzbTEgMGgxbTQgMGgxbTMgMGgxbTEgMGgybS0zMiAxaDFtMSAwaDNtMSAwaDFtMSAwaDFtMSAwaDFtMyAwaDNtMiAwaDFtMSAwaDFtMSAwaDZtMiAwaDFtLTMyIDFoMW0xIDBoM20xIDBoMW0xIDBoMm00IDBoMW0yIDBoMW00IDBoMW0xIDBoMm0xIDBoMW0yIDBoMW0xIDBoMW0tMzMgMWgxbTEgMGgzbTEgMGgxbTYgMGgybTQgMGgybTMgMGgxbTMgMGgxbTEgMGgzbS0zMyAxaDFtNSAwaDFtMiAwaDFtMSAwaDJtMiAwaDJtMSAwaDFtMTEgMGgzbS0zMyAxaDdtMyAwaDFtMyAwaDFtMSAwaDFtMSAwaDFtNCAwaDRtMSAwaDIiLz48L2c+PC9zdmc+Cg==" alt="Mã QR Zalo OA 251005438065116569" />
+      </div>
+
+      <div class="oa-link-pill">https://zalo.me/251005438065116569</div>
+
+      <div class="benefits-row">
+        <div class="benefit-chip b-blue">
+          <span class="benefit-icon">📅</span>
+          Nhắc lịch tái khám<br />tự động
+        </div>
+        <div class="benefit-chip b-teal">
+          <span class="benefit-icon">🧪</span>
+          Nhận kết quả khám<br />nhanh chóng
+        </div>
+        <div class="benefit-chip b-amber">
+          <span class="benefit-icon">💬</span>
+          Hỏi đáp CSKH<br />miễn phí 0đ
+        </div>
+      </div>
+
+      <div class="steps-box">
+        <p class="steps-title">Hướng dẫn nhanh cho Quý khách (chưa tới 5 giây)</p>
+        <div class="step-item">
+          <span class="step-num s1">1</span>
+          <div>Mở ứng dụng <strong>Zalo</strong>, quét mã QR ở trên và bấm <strong>Quan tâm</strong>.</div>
+        </div>
+        <div class="step-item">
+          <span class="step-num s2">2</span>
+          <div>Bấm <strong>Chia sẻ</strong> trên thẻ thông tin để xác nhận <span class="highlight-tag">SĐT Zalo có sẵn</span> (không cần gõ tay).</div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-hotline">
+        <span>📞 Hotline hỗ trợ:</span>
+        <span class="hotline-num">19001234</span>
+      </div>
+      <div class="footer-oa">
+        <strong>Zalo OA Y Tế &amp; Dược Phẩm</strong>
+        <span>Zalo OA ID: 251005438065116569</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

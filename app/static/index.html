@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zalo OA Gateway — Y tế &amp; Dược phẩm</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ==================== LOGIN VIEW ==================== -->
+  <section id="login-view" class="login-shell">
+    <div class="login-card" role="main" aria-labelledby="login-title">
+      <div class="login-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L4 5v6c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V5l-8-3z"/>
+            <path d="M9 12h6"/>
+            <path d="M12 9v6"/>
+          </svg>
+        </div>
+        <div>
+          <h1 id="login-title" class="login-title">Zalo OA Gateway</h1>
+          <p class="login-subtitle">Y tế &amp; Dược phẩm • OA <span class="mono">251005438065116569</span></p>
+        </div>
+      </div>
+
+      <div id="login-sandbox-notice" class="alert-box alert-amber">
+        <span class="alert-icon" aria-hidden="true">⚠️</span>
+        <div class="alert-body">
+          <strong>Chế độ kiểm thử (Sandbox Ready)</strong>
+          <p>Bạn có thể chọn điền nhanh tài khoản thử nghiệm bên dưới để trải nghiệm phân quyền Admin &amp; CSKH.</p>
+        </div>
+      </div>
+
+      <form id="login-form" class="form-stack" novalidate>
+        <div class="form-group">
+          <label for="login-username">Tên đăng nhập</label>
+          <input id="login-username" name="username" type="text" autocomplete="username" placeholder="Nhập tài khoản nội bộ..." required />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Mật khẩu</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu..." required />
+        </div>
+        <div id="login-error" class="form-error hidden" role="alert"></div>
+        <button id="login-submit-btn" type="submit" class="btn btn-primary btn-block">
+          <span class="btn-label">Đăng nhập hệ thống</span>
+        </button>
+      </form>
+
+      <div class="quick-login-box">
+        <div class="quick-login-title">Điền nhanh tài khoản Sandbox (1-click)</div>
+        <div class="quick-login-grid">
+          <button type="button" class="btn btn-outline btn-sm" id="btn-fill-admin">
+            <span class="role-dot role-admin"></span> Admin (Quản trị)
+          </button>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-fill-cskh">
+            <span class="role-dot role-cskh"></span> CSKH (Tư vấn)
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN APP SHELL ==================== -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- Mobile Sidebar Overlay -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop hidden" aria-hidden="true"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Điều hướng chính">
+      <div class="sidebar-header">
+        <div class="brand-logo brand-logo-sm" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L4 5v6c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V5l-8-3z"/>
+            <path d="M9 12h6"/>
+            <path d="M12 9v6"/>
+          </svg>
+        </div>
+        <div class="sidebar-brand-text">
+          <div class="sidebar-title">Zalo OA Gateway</div>
+          <div class="sidebar-oa-id">OA 251005438065116569</div>
+        </div>
+        <button id="btn-close-sidebar" class="icon-btn mobile-only" aria-label="Đóng menu">✕</button>
+      </div>
+
+      <div id="sidebar-mode-pill" class="sidebar-mode-pill mode-sandbox">
+        <span class="status-dot"></span>
+        <span id="sidebar-mode-text">SANDBOX MODE</span>
+      </div>
+
+      <nav class="sidebar-nav" role="navigation">
+        <button type="button" class="nav-item active" data-section="overview">
+          <span class="nav-icon" aria-hidden="true">📊</span>
+          <span class="nav-label">Tổng quan &amp; Ngân sách</span>
+        </button>
+        <button type="button" class="nav-item" data-section="oa-direct">
+          <span class="nav-icon" aria-hidden="true">⚡</span>
+          <span class="nav-label">Gửi trực tiếp OA (0đ)</span>
+          <span class="nav-pill-v3">API v3</span>
+        </button>
+        <button type="button" class="nav-item" data-section="zns">
+          <span class="nav-icon" aria-hidden="true">📨</span>
+          <span class="nav-label">Gửi ZNS &amp; Import Excel</span>
+        </button>
+        <button type="button" class="nav-item" data-section="handover">
+          <span class="nav-icon" aria-hidden="true">💬</span>
+          <span class="nav-label">Hộp thư Handover</span>
+          <span id="nav-handover-badge" class="nav-badge hidden">0</span>
+        </button>
+        <button type="button" class="nav-item" data-section="chatbot">
+          <span class="nav-icon" aria-hidden="true">🤖</span>
+          <span class="nav-label">FAQ &amp; Chatbot AI (0đ)</span>
+        </button>
+        <button type="button" class="nav-item" data-section="oa">
+          <span class="nav-icon" aria-hidden="true">📱</span>
+          <span class="nav-label">QR Quầy, Tag &amp; OA</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-profile">
+          <div id="user-avatar" class="user-avatar" aria-hidden="true">A</div>
+          <div class="user-meta">
+            <div id="user-display-name" class="user-name">Đang tải...</div>
+            <span id="user-role-badge" class="badge badge-teal">Admin</span>
+          </div>
+        </div>
+        <button id="btn-logout" type="button" class="btn btn-ghost btn-sm btn-block">Đăng xuất</button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <!-- Sandbox Global Banner -->
+      <div id="sandbox-banner" class="sandbox-banner hidden" role="status">
+        <div class="sandbox-banner-content">
+          <span class="badge badge-amber-solid">SANDBOX MODE</span>
+          <span>Hệ thống đang chạy chế độ kiểm thử nội bộ (không trừ tiền Zalo thật). Khi có khóa Zalo Developers thật, chỉ cần cập nhật tệp <code>.env.local</code> và đặt <code>ZALO_MODE=production</code>.</span>
+        </div>
+      </div>
+
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="btn-open-sidebar" class="icon-btn mobile-only" aria-label="Mở menu">☰</button>
+          <div>
+            <h2 id="page-title" class="page-title">Tổng quan &amp; Ngân sách VNĐ</h2>
+            <p id="page-subtitle" class="page-subtitle">Theo dõi hiệu suất gửi ZNS, hạn mức ngân sách và hỗ trợ bệnh nhân</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="clock-chip" title="Giờ hệ thống Việt Nam (GMT+7)">
+            <span aria-hidden="true">🕒</span>
+            <span id="vn-live-clock" class="mono">--/--/----, --:--:--</span>
+          </div>
+          <button id="btn-refresh-current" type="button" class="btn btn-outline btn-sm">
+            <span aria-hidden="true">↻</span> Làm mới
+          </button>
+        </div>
+      </header>
+
+      <!-- Content Container -->
+      <main class="content-body">
+        <!-- ==================== 1. OVERVIEW ==================== -->
+        <section id="section-overview" class="view-section active" aria-label="Tổng quan và Ngân sách VNĐ">
+          <div id="overview-error" class="error-banner hidden" role="alert"></div>
+
+          <div id="overview-kpi-grid" class="kpi-grid">
+            <!-- Populated by JS (skeleton on load) -->
+          </div>
+
+          <div class="card budget-card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Ngân sách ZNS tháng này (100% VNĐ)</h3>
+                <p class="card-desc">Tự động theo dõi chi phí thực tế và hạn mức ngày linh hoạt</p>
+              </div>
+              <span id="budget-status-badge" class="badge badge-green">Trong hạn mức</span>
+            </div>
+            <div class="budget-metrics">
+              <div class="budget-metric-main">
+                <span id="budget-spent-text" class="budget-big mono">0 đ</span>
+                <span class="budget-sep">/</span>
+                <span id="budget-total-text" class="budget-limit mono">1.000.000 đ</span>
+              </div>
+              <div class="budget-metric-sub">
+                <span>Hạn mức ngày: <strong id="budget-daily-text" class="mono">0 đ</strong>/ngày</span>
+                <span class="dot-sep">•</span>
+                <span>Còn lại: <strong id="budget-remain-text" class="mono">0 đ</strong></span>
+              </div>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="budget-progress-bar">
+              <div id="budget-progress-fill" class="progress-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div class="quick-actions-grid">
+            <button type="button" class="quick-action-card" data-goto="zns">
+              <div class="qa-icon qa-teal">📨</div>
+              <div class="qa-body">
+                <div class="qa-title">Gửi ZNS ngay</div>
+                <div class="qa-desc">Nhắc lịch hẹn, báo kết quả xét nghiệm hoặc import hàng loạt Excel/CSV</div>
+              </div>
+              <span class="qa-arrow">→</span>
+            </button>
+            <button type="button" class="quick-action-card" data-goto="handover">
+              <div class="qa-icon qa-red">🚨</div>
+              <div class="qa-body">
+                <div class="qa-title">Mở hộp thư CSKH</div>
+                <div class="qa-desc">Xử lý cảnh báo đánh giá 1–3 sao khẩn cấp &amp; yêu cầu gặp nhân viên</div>
+              </div>
+              <span class="qa-arrow">→</span>
+            </button>
+            <button type="button" class="quick-action-card" data-goto="chatbot">
+              <div class="qa-icon qa-sky">🤖</div>
+              <div class="qa-body">
+                <div class="qa-title">Thử Chatbot AI Local (0đ)</div>
+                <div class="qa-desc">Giả lập hội thoại Zalo OA, kiểm tra định tuyến FAQ &amp; AI nội viện</div>
+              </div>
+              <span class="qa-arrow">→</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- ==================== 1B. OA DIRECT API v3.0 (0đ) ==================== -->
+        <section id="section-oa-direct" class="view-section hidden" aria-label="Gửi trực tiếp Zalo OA API v3.0 (0đ)">
+          <!-- Thẻ 1: Gửi tin trực tiếp Zalo OA API v3.0 -->
+          <div class="card">
+            <div class="card-header flex-wrap">
+              <div>
+                <h3 class="card-title">Gửi tin trực tiếp Zalo OA API v3.0 (Không cần ZNS)</h3>
+                <p class="card-desc">Ưu tiên gửi Tin Tư vấn 0đ trong cửa sổ 48h hoặc Tin Giao dịch OA cho Follower — tiết kiệm tối đa cước ZNS</p>
+              </div>
+              <span id="oa-direct-cost-pill" class="badge badge-green mono">0 đ / tin OA</span>
+            </div>
+
+            <form id="oa-direct-send-form" class="form-stack" novalidate>
+              <div class="oa-direct-form-grid">
+                <!-- Cột trái: Người nhận & Cấu hình kênh -->
+                <div class="form-stack">
+                  <div class="form-group">
+                    <div class="label-with-badge">
+                      <label for="oa-direct-patient-select">Chọn nhanh bệnh nhân đã liên kết OA</label>
+                      <span id="oa-direct-selected-badge" class="badge badge-slate hidden">Chưa chọn</span>
+                    </div>
+                    <select id="oa-direct-patient-select" aria-label="Chọn bệnh nhân đã liên kết OA">
+                      <option value="">-- Chọn bệnh nhân đã liên kết OA (hoặc tự nhập bên dưới) --</option>
+                    </select>
+                  </div>
+
+                  <div class="oa-direct-id-row">
+                    <div class="form-group">
+                      <label for="oa-direct-phone">Số điện thoại</label>
+                      <input id="oa-direct-phone" name="phone" type="tel" class="mono" placeholder="VD: 0912345678" />
+                    </div>
+                    <div class="form-group">
+                      <label for="oa-direct-patient-code">Mã bệnh nhân</label>
+                      <input id="oa-direct-patient-code" name="patient_code" type="text" class="mono" placeholder="VD: BN2026-001" />
+                    </div>
+                    <div class="form-group">
+                      <label for="oa-direct-user-id">Zalo User ID</label>
+                      <input id="oa-direct-user-id" name="zalo_user_id" type="text" class="mono" placeholder="zalo_user_id..." />
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="oa-direct-strategy">Chiến lược gửi (<code>delivery_strategy</code>)</label>
+                    <select id="oa-direct-strategy" name="delivery_strategy">
+                      <option value="oa_only" selected>Chỉ gửi trực tiếp OA (Không dùng ZNS)</option>
+                      <option value="oa_then_zns">Ưu tiên OA trực tiếp → Dự phòng ZNS (nếu chưa Follow OA)</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="oa-direct-channel">Loại tin OA (<code>channel_type</code>)</label>
+                    <select id="oa-direct-channel" name="channel_type">
+                      <option value="auto" selected>Tự động (Tin Tư vấn 0đ trong 48h / Tin Giao dịch OA)</option>
+                      <option value="oa_cs">Tin Tư vấn (/v3.0/oa/message/cs — 0đ trong 48h)</option>
+                      <option value="oa_transaction">Tin Giao dịch (/v3.0/oa/message/transaction — Follower)</option>
+                      <option value="oa_promotion">Tin Truyền thông (/v3.0/oa/message/promotion)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Cột phải: Nội dung & Chống trùng -->
+                <div class="form-stack">
+                  <div class="form-group">
+                    <label for="oa-direct-title">Tiêu đề tin nhắn <span class="small-muted">(dùng cho Tin Giao dịch / Truyền thông)</span></label>
+                    <input id="oa-direct-title" name="title" type="text" placeholder="VD: Thông báo kết quả xét nghiệm / Lịch tái khám" />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="oa-direct-message">Nội dung tin nhắn <span class="req">*</span></label>
+                    <textarea id="oa-direct-message" name="message" rows="5" placeholder="Nhập nội dung tư vấn, nhắc lịch khám hoặc hướng dẫn chăm sóc gửi trực tiếp tới bệnh nhân..." required></textarea>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="oa-direct-idempotency">Idempotency Key (chống gửi trùng)</label>
+                    <div class="input-with-action">
+                      <input id="oa-direct-idempotency" name="idempotency_key" type="text" class="mono" placeholder="Tự sinh hoặc nhập tay để test chống gửi trùng..." />
+                      <button type="button" id="btn-oa-direct-gen-idem" class="btn btn-outline btn-sm">Sinh mã mới</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="oa-direct-send-feedback" class="hidden"></div>
+
+              <div class="form-actions">
+                <button type="button" id="btn-oa-direct-reset" class="btn btn-outline btn-sm">Xóa nội dung</button>
+                <button type="submit" id="btn-oa-direct-send" class="btn btn-primary">
+                  <span class="btn-label">⚡ Gửi trực tiếp qua Zalo OA</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Thẻ 2: Danh bạ Liên kết Bệnh nhân -->
+          <div class="card">
+            <div class="card-header flex-wrap">
+              <div>
+                <h3 class="card-title">Danh bạ Liên kết Bệnh nhân (SĐT / Mã BN ↔ zalo_user_id)</h3>
+                <p class="card-desc">Ánh xạ thông tin bệnh nhân với Zalo User ID để gửi tin trực tiếp 0đ không cần ZNS</p>
+              </div>
+              <span id="oa-links-count-badge" class="badge badge-teal mono">0 liên kết</span>
+            </div>
+
+            <div class="alert-box alert-sky oa-link-guide">
+              <span class="alert-icon" aria-hidden="true">📱</span>
+              <div class="alert-body oa-link-guide-body">
+                <div>
+                  <strong>Tự động liên kết qua QR Zalo OA:</strong> Bệnh nhân chỉ cần quét QR hoặc mở
+                  <a href="https://zalo.me/251005438065116569" target="_blank" rel="noopener noreferrer" class="mono oa-qr-link">https://zalo.me/251005438065116569</a>
+                  và nhắn SĐT 1 lần là tự động liên kết (có thể test ngay ở tab <strong>Giả lập Chatbot</strong>!).
+                </div>
+                <button type="button" class="btn btn-outline btn-xs" data-goto="chatbot">🤖 Mở Giả lập Chatbot</button>
+              </div>
+            </div>
+
+            <form id="oa-link-form" class="oa-link-add-form" novalidate>
+              <div class="oa-link-form-grid">
+                <div class="form-group">
+                  <label for="oa-link-user-id">Zalo User ID <span class="req">*</span></label>
+                  <input id="oa-link-user-id" type="text" class="mono" placeholder="VD: zalo_demo_bn_01" required />
+                </div>
+                <div class="form-group">
+                  <label for="oa-link-phone">Số điện thoại</label>
+                  <input id="oa-link-phone" type="tel" class="mono" placeholder="VD: 0912345678" />
+                </div>
+                <div class="form-group">
+                  <label for="oa-link-patient-code">Mã bệnh nhân</label>
+                  <input id="oa-link-patient-code" type="text" class="mono" placeholder="VD: BN2026-001" />
+                </div>
+                <div class="form-group">
+                  <label for="oa-link-display-name">Họ tên bệnh nhân</label>
+                  <input id="oa-link-display-name" type="text" placeholder="VD: Nguyễn Văn An" />
+                </div>
+                <div class="oa-link-submit-col">
+                  <button type="submit" id="btn-oa-link-save" class="btn btn-primary btn-sm btn-block">
+                    <span class="btn-label">+ Lưu liên kết</span>
+                  </button>
+                </div>
+              </div>
+            </form>
+
+            <div class="oa-links-toolbar">
+              <input id="oa-links-search" type="search" placeholder="Tìm theo tên, SĐT, Mã BN hoặc zalo_user_id..." aria-label="Tìm danh bạ liên kết bệnh nhân" />
+            </div>
+
+            <div id="oa-links-error" class="error-banner hidden" role="alert"></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Họ tên</th>
+                    <th>SĐT</th>
+                    <th>Mã BN</th>
+                    <th>zalo_user_id</th>
+                    <th>Trạng thái cửa sổ</th>
+                    <th>Tương tác gần nhất (VN)</th>
+                    <th class="text-right">Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="oa-links-tbody">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Thẻ 3: Lịch sử Gửi trực tiếp OA -->
+          <div class="card">
+            <div class="card-header flex-wrap">
+              <div>
+                <h3 class="card-title">Lịch sử Gửi trực tiếp OA</h3>
+                <p class="card-desc">Theo dõi kênh gửi thực tế (Tư vấn 0đ, Giao dịch OA, Dự phòng ZNS), trạng thái và chi phí VNĐ</p>
+              </div>
+              <div class="toolbar-filters">
+                <select id="oa-logs-filter-status" aria-label="Lọc lịch sử OA theo trạng thái">
+                  <option value="">Tất cả trạng thái</option>
+                  <option value="sent">Đã gửi (sent)</option>
+                  <option value="unlinked">Chưa liên kết (unlinked)</option>
+                  <option value="fallback_zns">Dự phòng ZNS (fallback_zns)</option>
+                  <option value="failed">Thất bại (failed)</option>
+                </select>
+                <select id="oa-logs-filter-channel" aria-label="Lọc lịch sử OA theo kênh thực tế">
+                  <option value="">Tất cả kênh</option>
+                  <option value="oa_cs">Tin Tư vấn (oa_cs • 0đ)</option>
+                  <option value="oa_transaction">Tin Giao dịch (oa_transaction)</option>
+                  <option value="oa_promotion">Tin Truyền thông (oa_promotion)</option>
+                  <option value="zns_fallback">Dự phòng ZNS (zns_fallback)</option>
+                </select>
+                <input id="oa-logs-search" type="search" placeholder="Tìm tên, SĐT, nội dung..." aria-label="Tìm lịch sử gửi trực tiếp OA" />
+              </div>
+            </div>
+
+            <div id="oa-logs-error" class="error-banner hidden" role="alert"></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Thời gian (VN)</th>
+                    <th>Người nhận (Tên / SĐT)</th>
+                    <th>Kênh thực tế</th>
+                    <th>Trạng thái</th>
+                    <th class="text-right">Chi phí (VNĐ)</th>
+                    <th>Nội dung / Ghi chú lỗi</th>
+                  </tr>
+                </thead>
+                <tbody id="oa-logs-tbody">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 2. ZNS & IMPORT ==================== -->
+        <section id="section-zns" class="view-section hidden" aria-label="Gửi ZNS và Import Excel CSV">
+          <div class="two-col-grid">
+            <!-- Single ZNS Form -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Gửi ZNS nhanh cho 1 bệnh nhân</h3>
+                  <p class="card-desc">Hỗ trợ chống gửi trùng bằng Idempotency Key</p>
+                </div>
+                <span id="zns-unit-cost-badge" class="badge badge-sky mono">250 đ / tin</span>
+              </div>
+
+              <form id="zns-send-form" class="form-stack" novalidate>
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="zns-template-type">Loại mẫu ZNS</label>
+                    <select id="zns-template-type" name="template_type">
+                      <option value="appointment">Nhắc lịch hẹn khám (appointment)</option>
+                      <option value="result">Thông báo kết quả CLS/XN (result)</option>
+                      <option value="rating">Khảo sát hài lòng sau khám (rating)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="zns-phone">Số điện thoại bệnh nhân <span class="req">*</span></label>
+                    <input id="zns-phone" name="phone" type="tel" placeholder="VD: 0912345678 hoặc 84912345678" required />
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="zns-patient-name">Họ tên bệnh nhân <span class="req">*</span></label>
+                    <input id="zns-patient-name" name="patient_name" type="text" placeholder="VD: Nguyễn Văn An" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="zns-patient-code">Mã hồ sơ / Mã lịch hẹn</label>
+                    <input id="zns-patient-code" name="patient_code" type="text" placeholder="VD: HS2026-001" />
+                  </div>
+                </div>
+
+                <!-- Dynamic Fields: Appointment -->
+                <div id="zns-fields-appointment" class="dynamic-field-group">
+                  <div class="form-row-2">
+                    <div class="form-group datepicker-anchor">
+                      <label for="zns-appt-date">Ngày hẹn khám (dd/mm/yyyy) <span class="req">*</span></label>
+                      <div class="datepicker-input-wrap">
+                        <input id="zns-appt-date" type="text" class="mono" placeholder="dd/mm/yyyy" readonly aria-haspopup="dialog" />
+                        <button type="button" class="datepicker-toggle-btn" data-picker-target="zns-appt-date" aria-label="Chọn ngày trên lịch">📅</button>
+                      </div>
+                    </div>
+                    <div class="form-group">
+                      <label for="zns-appt-time">Giờ khám (24h hh:mm)</label>
+                      <input id="zns-appt-time" type="text" class="mono" value="08:30" placeholder="08:30" maxlength="5" />
+                    </div>
+                  </div>
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="zns-department">Chuyên khoa / Phòng khám</label>
+                      <input id="zns-department" type="text" value="Khoa Nội tổng quát" placeholder="VD: Khoa Tim mạch" />
+                    </div>
+                    <div class="form-group">
+                      <label for="zns-doctor">Bác sĩ phụ trách</label>
+                      <input id="zns-doctor" type="text" placeholder="VD: BS.CKII Trần Minh" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Dynamic Fields: Result -->
+                <div id="zns-fields-result" class="dynamic-field-group hidden">
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="zns-result-type">Loại kết quả</label>
+                      <input id="zns-result-type" type="text" value="Xét nghiệm máu tổng quát" placeholder="VD: Xét nghiệm sinh hóa" />
+                    </div>
+                    <div class="form-group">
+                      <label for="zns-result-url">Link tra cứu (tuỳ chọn)</label>
+                      <input id="zns-result-url" type="url" placeholder="https://tra-cuu.example.vn/..." />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Dynamic Fields: Rating -->
+                <div id="zns-fields-rating" class="dynamic-field-group hidden">
+                  <div class="form-row-2">
+                    <div class="form-group datepicker-anchor">
+                      <label for="zns-visit-date">Ngày khám (dd/mm/yyyy)</label>
+                      <div class="datepicker-input-wrap">
+                        <input id="zns-visit-date" type="text" class="mono" placeholder="dd/mm/yyyy" readonly aria-haspopup="dialog" />
+                        <button type="button" class="datepicker-toggle-btn" data-picker-target="zns-visit-date" aria-label="Chọn ngày trên lịch">📅</button>
+                      </div>
+                    </div>
+                    <div class="form-group">
+                      <label for="zns-service-name">Dịch vụ / Khoa đã khám</label>
+                      <input id="zns-service-name" type="text" value="Khám chuyên khoa" placeholder="VD: Khám sức khỏe định kỳ" />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="zns-idempotency">Idempotency Key (chống gửi trùng)</label>
+                  <div class="input-with-action">
+                    <input id="zns-idempotency" name="idempotency_key" type="text" class="mono" placeholder="Tự sinh hoặc nhập tay để kiểm thử trùng..." />
+                    <button type="button" id="btn-gen-idempotency" class="btn btn-outline btn-sm">Sinh mã mới</button>
+                  </div>
+                </div>
+
+                <div id="zns-send-feedback" class="hidden"></div>
+
+                <div class="form-actions">
+                  <button type="submit" id="btn-zns-send" class="btn btn-primary">
+                    <span class="btn-label">Gửi ZNS ngay</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Bulk Import Excel / CSV -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Import hàng loạt từ Excel (.xlsx) / CSV</h3>
+                  <p class="card-desc">Tải file mẫu chuẩn, điền danh sách bệnh nhân và gửi đồng loạt</p>
+                </div>
+              </div>
+
+              <div class="form-stack">
+                <div class="form-group">
+                  <label for="import-template-type">Chọn mẫu cho danh sách Import</label>
+                  <div class="input-with-action">
+                    <select id="import-template-type">
+                      <option value="appointment">Mẫu Nhắc lịch hẹn khám (appointment)</option>
+                      <option value="result">Mẫu Thông báo kết quả (result)</option>
+                      <option value="rating">Mẫu Khảo sát hài lòng (rating)</option>
+                    </select>
+                    <button type="button" id="btn-download-template" class="btn btn-outline btn-sm">
+                      ⬇ Tải Excel mẫu
+                    </button>
+                  </div>
+                </div>
+
+                <div id="import-dropzone" class="dropzone" tabindex="0" role="button" aria-label="Chọn file Excel hoặc CSV để tải lên">
+                  <input id="import-file-input" type="file" accept=".xlsx,.csv" class="hidden" />
+                  <div class="dropzone-icon" aria-hidden="true">📄</div>
+                  <div class="dropzone-title">Kéo thả file <strong>.xlsx</strong> hoặc <strong>.csv</strong> vào đây</div>
+                  <div id="import-file-name" class="dropzone-sub">hoặc bấm để chọn tệp từ máy tính</div>
+                </div>
+
+                <div class="form-actions">
+                  <button type="button" id="btn-zns-import" class="btn btn-primary" disabled>
+                    <span class="btn-label">Tải lên &amp; Gửi hàng loạt</span>
+                  </button>
+                </div>
+
+                <div id="import-result-box" class="import-result hidden"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ZNS Logs Table -->
+          <div class="card">
+            <div class="card-header flex-wrap">
+              <div>
+                <h3 class="card-title">Lịch sử gửi ZNS</h3>
+                <p class="card-desc">Theo dõi trạng thái gửi, chống trùng lặp và cước VNĐ từng tin</p>
+              </div>
+              <div class="toolbar-filters">
+                <select id="zns-filter-status" aria-label="Lọc theo trạng thái">
+                  <option value="">Tất cả trạng thái</option>
+                  <option value="sent">Đã gửi (Production)</option>
+                  <option value="sandbox_sent">Đã gửi (Sandbox)</option>
+                  <option value="duplicate">Trùng bỏ qua</option>
+                  <option value="failed">Thất bại</option>
+                </select>
+                <select id="zns-filter-template" aria-label="Lọc theo loại mẫu">
+                  <option value="">Tất cả loại mẫu</option>
+                  <option value="appointment">Lịch hẹn (appointment)</option>
+                  <option value="result">Kết quả (result)</option>
+                  <option value="rating">Khảo sát (rating)</option>
+                </select>
+                <input id="zns-search-input" type="search" placeholder="Tìm SĐT hoặc tên bệnh nhân..." aria-label="Tìm kiếm SĐT hoặc tên" />
+              </div>
+            </div>
+
+            <div id="zns-logs-error" class="error-banner hidden" role="alert"></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Thời gian (VN)</th>
+                    <th>Bệnh nhân &amp; SĐT</th>
+                    <th>Loại mẫu</th>
+                    <th>Trạng thái</th>
+                    <th class="text-right">Cước (VNĐ)</th>
+                    <th>Idempotency / Ghi chú</th>
+                  </tr>
+                </thead>
+                <tbody id="zns-logs-tbody">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 3. HANDOVER INBOX ==================== -->
+        <section id="section-handover" class="view-section hidden" aria-label="Hộp thư Handover và Cảnh báo 1-3 sao">
+          <div id="handover-error" class="error-banner hidden" role="alert"></div>
+
+          <div class="filter-bar">
+            <div class="pill-group" id="handover-type-filters" role="tablist" aria-label="Lọc loại ticket">
+              <button type="button" class="filter-pill active" data-type="all">Tất cả</button>
+              <button type="button" class="filter-pill pill-danger" data-type="low_rating">🚨 Cảnh báo 1–3 sao</button>
+              <button type="button" class="filter-pill" data-type="handover">💬 Yêu cầu CSKH</button>
+            </div>
+            <div class="pill-group" id="handover-status-filters" role="tablist" aria-label="Lọc trạng thái ticket">
+              <button type="button" class="filter-pill active" data-status="open">Đang mở</button>
+              <button type="button" class="filter-pill" data-status="resolved">Đã xử lý</button>
+              <button type="button" class="filter-pill" data-status="all">Tất cả</button>
+            </div>
+          </div>
+
+          <div class="inbox-layout">
+            <!-- Ticket List -->
+            <div class="card inbox-list-card">
+              <div class="inbox-list-header">
+                <span id="handover-count-label">Đang tải danh sách...</span>
+              </div>
+              <div id="handover-list" class="ticket-list">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <!-- Ticket Detail -->
+            <div class="card inbox-detail-card" id="handover-detail-panel">
+              <div class="empty-state">
+                <div class="empty-icon">💬</div>
+                <h4>Chọn một phiếu hỗ trợ để xem chi tiết</h4>
+                <p>Nhấn vào yêu cầu CSKH hoặc cảnh báo đánh giá 1–3 sao bên trái để phản hồi trực tiếp qua Zalo OA.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 4. FAQ & CHATBOT AI LOCAL ==================== -->
+        <section id="section-chatbot" class="view-section hidden" aria-label="Kho FAQ và Kiểm thử Chatbot AI Local 0đ">
+          <!-- AI Local Health Banner -->
+          <div id="ai-health-bar" class="ai-health-bar">
+            <div class="ai-health-left">
+              <span class="badge badge-green-solid">🛡️ AI Local Tầng 1 • 0 đ</span>
+              <span id="ai-health-status-text" class="ai-health-text">Đang kiểm tra kết nối AI Local nội viện...</span>
+            </div>
+            <div class="ai-health-right">
+              <span id="ai-health-provider" class="mono small-muted">—</span>
+              <button type="button" id="btn-check-ai-health" class="btn btn-outline btn-xs">Kiểm tra lại</button>
+            </div>
+          </div>
+
+          <div class="two-col-grid chatbot-grid">
+            <!-- FAQ Management -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Kho câu hỏi thường gặp (FAQ)</h3>
+                  <p class="card-desc">Ưu tiên trả lời tức thì 0đ trước khi chuyển sang AI Local</p>
+                </div>
+                <button type="button" id="btn-open-faq-modal" class="btn btn-primary btn-sm">+ Thêm FAQ</button>
+              </div>
+
+              <div class="faq-toolbar">
+                <input id="faq-search-input" type="search" placeholder="Tìm theo câu hỏi, từ khóa hoặc danh mục..." aria-label="Tìm kiếm FAQ" />
+              </div>
+
+              <div id="faq-error" class="error-banner hidden" role="alert"></div>
+              <div id="faq-list" class="faq-list">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <!-- Chatbot Simulator -->
+            <div class="card simulator-card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Giả lập Chat Zalo OA trực tiếp</h3>
+                  <p class="card-desc">Kiểm tra luồng: Menu → FAQ → AI Local (0đ) → Fallback tĩnh → Handover</p>
+                </div>
+                <button type="button" id="btn-clear-chat" class="btn btn-ghost btn-xs">Xóa hội thoại</button>
+              </div>
+
+              <div class="sim-user-row">
+                <label for="sim-user-id" class="small-muted">Zalo User ID giả lập:</label>
+                <input id="sim-user-id" type="text" class="mono input-xs" value="zalo_demo_bn_01" />
+              </div>
+
+              <div id="chat-messages" class="chat-viewport" aria-live="polite">
+                <div class="chat-msg chat-bot">
+                  <div class="chat-bubble">
+                    <div class="chat-meta"><span class="badge badge-teal">Hệ thống</span></div>
+                    <div>Xin chào! Hãy nhập câu hỏi bệnh nhân hoặc bấm nhanh các nút gợi ý / đánh giá sao bên dưới để kiểm thử Chatbot.</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sim-quick-bar">
+                <div class="sim-chips">
+                  <button type="button" class="chip-btn" data-sim-text="menu">📋 Menu</button>
+                  <button type="button" class="chip-btn" data-sim-text="Giờ làm việc của phòng khám là mấy giờ?">🕒 Giờ làm việc</button>
+                  <button type="button" class="chip-btn" data-sim-text="Tôi muốn gặp nhân viên CSKH hỗ trợ">👩‍⚕️ Gặp CSKH</button>
+                </div>
+                <div class="sim-rating-row">
+                  <span class="small-muted">Giả lập đánh giá sao:</span>
+                  <button type="button" class="star-sim-btn star-low" data-sim-rating="1" title="Đánh giá 1 sao (tạo cảnh báo khẩn)">1★</button>
+                  <button type="button" class="star-sim-btn star-low" data-sim-rating="2" title="Đánh giá 2 sao (tạo cảnh báo khẩn)">2★</button>
+                  <button type="button" class="star-sim-btn star-low" data-sim-rating="3" title="Đánh giá 3 sao (tạo cảnh báo khẩn)">3★</button>
+                  <button type="button" class="star-sim-btn star-high" data-sim-rating="4">4★</button>
+                  <button type="button" class="star-sim-btn star-high" data-sim-rating="5">5★</button>
+                </div>
+              </div>
+
+              <form id="chat-sim-form" class="chat-input-bar">
+                <input id="chat-sim-input" type="text" placeholder="Nhập tin nhắn giả lập của bệnh nhân..." autocomplete="off" />
+                <button type="submit" id="btn-chat-sim-send" class="btn btn-primary btn-sm">Gửi</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 5. QR STANDEE, TAGS & OA STATUS ==================== -->
+        <section id="section-oa" class="view-section hidden" aria-label="QR Quầy tiếp đón, Tag Bệnh nhân và Trạng thái OA Token">
+          <!-- QR Standee & Auto Request Phone on Follow -->
+          <div class="card qr-studio-card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">📱 Mã QR Quan Tâm &amp; Chia Sẻ SĐT Zalo Tự Động (Quầy Tiếp Đón)</h3>
+                <p class="card-desc">
+                  Khách hàng quét mã → Bấm <strong>Quan tâm</strong> → Hệ thống tự động gửi thẻ yêu cầu chia sẻ SĐT Zalo mặc định (1 chạm, không cần nhập tay) để tự ghép hồ sơ HIS.
+                </p>
+              </div>
+              <span id="qr-auto-badge" class="badge badge-green-solid">Tự động xin SĐT: BẬT</span>
+            </div>
+
+            <div id="qr-config-error" class="error-banner hidden" role="alert"></div>
+
+            <div class="qr-studio-grid">
+              <!-- Left: Live Printable Standee Preview -->
+              <div class="qr-preview-col">
+                <div id="qr-standee-preview" class="qr-standee-card">
+                  <div class="qr-standee-top">
+                    <span id="qr-standee-facility" class="qr-facility-pill">Phòng khám / Cơ sở Y tế</span>
+                    <h4 id="qr-standee-headline-preview" class="qr-standee-headline">QUÉT MÃ QUAN TÂM ZALO OA PHÒNG KHÁM</h4>
+                    <p id="qr-standee-subtext-preview" class="qr-standee-subtext">
+                      Nhận lịch hẹn khám, kết quả xét nghiệm &amp; hỗ trợ CSKH miễn phí (0đ) ngay trên Zalo.
+                    </p>
+                  </div>
+
+                  <div class="qr-code-frame">
+                    <img id="qr-preview-img" src="" alt="Mã QR Zalo OA Phòng khám" class="qr-preview-img" />
+                  </div>
+
+                  <div class="qr-url-caption">
+                    <span class="small-muted">Link trực tiếp:</span>
+                    <a id="qr-zalo-link" href="#" target="_blank" rel="noopener noreferrer" class="mono qr-link-text">https://zalo.me/...</a>
+                  </div>
+
+                  <ol class="qr-steps-list">
+                    <li><strong>Bước 1:</strong> Mở Zalo quét mã QR trên và bấm <strong>Quan tâm</strong>.</li>
+                    <li><strong>Bước 2:</strong> Bấm <strong>Chia sẻ</strong> trên thẻ thông tin để dùng ngay <strong>SĐT Zalo mặc định</strong> (không cần gõ tay).</li>
+                  </ol>
+
+                  <div class="qr-standee-footer">
+                    <span>📞 Hotline: <strong id="qr-standee-hotline">19001234</strong></span>
+                    <span id="qr-standee-oa-id" class="mono">OA: ...</span>
+                  </div>
+                </div>
+
+                <div class="qr-action-row">
+                  <button type="button" id="btn-download-qr-png" class="btn btn-primary btn-sm">
+                    <span class="btn-label">⬇ Tải QR PNG (Nét cao)</span>
+                  </button>
+                  <button type="button" id="btn-download-qr-svg" class="btn btn-secondary btn-sm">
+                    <span class="btn-label">⬇ Tải QR SVG (In ấn)</span>
+                  </button>
+                  <button type="button" id="btn-print-qr-standee" class="btn btn-secondary btn-sm">
+                    <span class="btn-label">🖨️ In Standee A5</span>
+                  </button>
+                  <button type="button" id="btn-copy-qr-link" class="btn btn-ghost btn-sm">
+                    <span class="btn-label">📋 Sao chép Link</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Right: Auto-Request Config & 1-Click E2E Simulator -->
+              <div class="qr-config-col">
+                <form id="qr-config-form" class="form-stack">
+                  <label class="qr-toggle-row" for="qr-auto-request">
+                    <input type="checkbox" id="qr-auto-request" checked />
+                    <div>
+                      <strong>Tự động gửi thẻ "Chia sẻ SĐT Zalo" ngay khi khách bấm Quan tâm</strong>
+                      <div class="small-muted">
+                        Kích hoạt trong Webhook <code>event_name = "follow"</code> → Gửi ngay thẻ <code>request_user_info</code>.
+                      </div>
+                    </div>
+                  </label>
+
+                  <div class="form-group">
+                    <label for="qr-req-title">Tiêu đề thẻ xin SĐT trên Zalo</label>
+                    <input id="qr-req-title" type="text" maxlength="160" placeholder="VD: Chia sẻ SĐT nhận lịch khám & kết quả miễn phí" />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="qr-req-subtitle">Mô tả thẻ xin SĐT (hiển thị trong chat Zalo)</label>
+                    <textarea id="qr-req-subtitle" rows="2" maxlength="320" placeholder="Bấm Chia sẻ để dùng ngay SĐT Zalo mặc định của Quý khách, không cần nhập tay."></textarea>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="qr-standee-headline">Tiêu đề in trên Standee quầy</label>
+                    <input id="qr-standee-headline" type="text" maxlength="160" placeholder="QUÉT MÃ QUAN TÂM ZALO OA PHÒNG KHÁM" />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="qr-standee-subtext">Dòng lợi ích in trên Standee</label>
+                    <textarea id="qr-standee-subtext" rows="2" maxlength="320" placeholder="Nhận lịch hẹn khám, kết quả xét nghiệm & hỗ trợ CSKH miễn phí (0đ) ngay trên Zalo."></textarea>
+                  </div>
+
+                  <div class="form-actions qr-save-row">
+                    <button type="submit" id="btn-save-qr-config" class="btn btn-primary btn-sm admin-only">
+                      <span class="btn-label">💾 Lưu cấu hình QR &amp; Follow</span>
+                    </button>
+                    <span id="qr-config-updated" class="small-muted"></span>
+                  </div>
+                </form>
+
+                <div class="qr-sim-box">
+                  <div class="qr-sim-header">
+                    <strong>🧪 Kiểm thử nhanh luồng Quét QR → Quan tâm → Chia sẻ SĐT</strong>
+                    <span class="small-muted">Kiểm tra thẻ <code>request_user_info</code> và tự ghép HIS trong 1 bấm</span>
+                  </div>
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="qr-sim-name">Tên khách thử nghiệm</label>
+                      <input id="qr-sim-name" type="text" value="Nguyễn Thị Lan" placeholder="VD: Nguyễn Thị Lan" />
+                    </div>
+                    <div class="form-group">
+                      <label for="qr-sim-phone">SĐT Zalo chia sẻ (tùy chọn)</label>
+                      <input id="qr-sim-phone" type="text" placeholder="VD: 0901234567 (để test bước 2)" />
+                    </div>
+                  </div>
+                  <div class="form-actions">
+                    <button type="button" id="btn-sim-qr-follow" class="btn btn-secondary btn-sm">
+                      <span class="btn-label">▶ Mô phỏng quét QR → Quan tâm</span>
+                    </button>
+                  </div>
+                  <div id="qr-sim-result" class="qr-sim-result hidden"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="two-col-grid">
+            <!-- OA Status & Token -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Trạng thái Zalo OA &amp; Token</h3>
+                  <p class="card-desc">Kiểm tra cấu hình Production và quản lý Access Token</p>
+                </div>
+                <button type="button" id="btn-refresh-token" class="btn btn-primary btn-sm admin-only">
+                  <span class="btn-label">🔄 Làm mới Token ngay</span>
+                </button>
+              </div>
+
+              <div id="oa-status-error" class="error-banner hidden" role="alert"></div>
+              <div id="oa-status-body" class="oa-status-body">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <!-- Patient Tags Management -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Phân nhóm Tag bệnh nhân</h3>
+                  <p class="card-desc">Gắn nhãn phục vụ CSKH định kỳ và phân nhóm bệnh nhân</p>
+                </div>
+              </div>
+
+              <form id="tag-add-form" class="form-stack tag-form">
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="tag-user-id">Zalo User ID / SĐT <span class="req">*</span></label>
+                    <input id="tag-user-id" type="text" placeholder="VD: zalo_demo_bn_01 hoặc 0912..." required />
+                  </div>
+                  <div class="form-group">
+                    <label for="tag-name-input">Tên Tag <span class="req">*</span></label>
+                    <input id="tag-name-input" type="text" placeholder="VD: Khám định kỳ, VIP..." required />
+                  </div>
+                </div>
+                <div class="tag-presets">
+                  <span class="small-muted">Gợi ý nhanh:</span>
+                  <button type="button" class="chip-btn" data-tag-preset="VIP">VIP</button>
+                  <button type="button" class="chip-btn" data-tag-preset="Khám định kỳ">Khám định kỳ</button>
+                  <button type="button" class="chip-btn" data-tag-preset="Mãn tính">Mãn tính</button>
+                  <button type="button" class="chip-btn" data-tag-preset="Thai sản">Thai sản</button>
+                  <button type="button" class="chip-btn" data-tag-preset="Cần CSKH">Cần CSKH</button>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" id="btn-add-tag" class="btn btn-primary btn-sm">
+                    <span class="btn-label">+ Gắn Tag</span>
+                  </button>
+                </div>
+              </form>
+
+              <div class="tag-filter-row">
+                <input id="tag-filter-input" type="search" placeholder="Lọc theo tên Tag hoặc User ID..." aria-label="Lọc Tag" />
+              </div>
+
+              <div id="tags-error" class="error-banner hidden" role="alert"></div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Bệnh nhân / User ID</th>
+                      <th>Tag</th>
+                      <th>Ngày gắn</th>
+                      <th class="text-right">Thao tác</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tags-tbody">
+                    <!-- Populated by JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== FAQ MODAL ==================== -->
+  <div id="faq-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="faq-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="faq-modal-title" class="modal-title">Thêm câu hỏi FAQ mới</h3>
+        <button type="button" class="icon-btn" id="btn-close-faq-modal" aria-label="Đóng hộp thoại">✕</button>
+      </div>
+      <form id="faq-form" class="form-stack">
+        <input type="hidden" id="faq-edit-id" value="" />
+        <div class="form-group">
+          <label for="faq-question">Câu hỏi / Chủ đề <span class="req">*</span></label>
+          <input id="faq-question" type="text" placeholder="VD: Giờ làm việc của phòng khám" required />
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="faq-keywords">Từ khóa kích hoạt (cách nhau dấu phẩy) <span class="req">*</span></label>
+            <input id="faq-keywords" type="text" placeholder="VD: giờ làm việc, mở cửa, mấy giờ" required />
+          </div>
+          <div class="form-group">
+            <label for="faq-category">Danh mục</label>
+            <input id="faq-category" type="text" value="Thông tin chung" placeholder="VD: Đặt lịch, BHYT..." />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="faq-answer">Nội dung trả lời tự động <span class="req">*</span></label>
+          <textarea id="faq-answer" rows="4" placeholder="Nhập câu trả lời chuẩn của bệnh viện/phòng khám..." required></textarea>
+        </div>
+        <label class="checkbox-row">
+          <input id="faq-active" type="checkbox" checked />
+          <span>Kích hoạt FAQ này ngay lập tức</span>
+        </label>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="btn-cancel-faq-modal">Hủy</button>
+          <button type="submit" id="btn-save-faq" class="btn btn-primary">
+            <span class="btn-label">Lưu FAQ</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== CUSTOM MONDAY-FIRST DATE PICKER POPOVER ==================== -->
+  <div id="vn-datepicker-popover" class="vn-datepicker hidden" role="dialog" aria-label="Chọn ngày (Thứ 2 đến Chủ Nhật)">
+    <div class="dp-header">
+      <button type="button" class="icon-btn dp-nav" id="dp-prev-month" aria-label="Tháng trước">‹</button>
+      <div id="dp-month-label" class="dp-month-label">Tháng 01/2026</div>
+      <button type="button" class="icon-btn dp-nav" id="dp-next-month" aria-label="Tháng sau">›</button>
+    </div>
+    <div class="dp-weekdays" aria-hidden="true">
+      <span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span class="dp-sun">CN</span>
+    </div>
+    <div id="dp-days-grid" class="dp-days-grid"></div>
+    <div class="dp-footer">
+      <button type="button" class="btn btn-ghost btn-xs" id="dp-today-btn">Hôm nay</button>
+      <button type="button" class="btn btn-ghost btn-xs" id="dp-close-btn">Đóng</button>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

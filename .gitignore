@@ -1,0 +1,21 @@
+# Environment & Secrets (NEVER commit)
+.env
+.env.*
+!.env.example
+*.env
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local SQLite database & runtime logs
+data/
+*.db
+*.sqlite3
+logs/
+
+# Knowledge graph cache
+graphify-out/cache/

@@ -1,0 +1,248 @@
+{
+  "app/__init__.py": {
+    "mtime": 1796697241.0,
+    "seen": 1796914303.3626356,
+    "ast_hash": "ae0772d9208b32ecee9e80cef740bf13",
+    "semantic_hash": ""
+  },
+  "app/auth.py": {
+    "mtime": 1796697241.0,
+    "seen": 1796914303.3626356,
+    "ast_hash": "a7a459b305ea8b2b7f2ea0de6ab1380a",
+    "semantic_hash": ""
+  },
+  "app/config.py": {
+    "mtime": 1796914159.140791,
+    "seen": 1796914303.3626356,
+    "ast_hash": "4b03519305148180ce27093d7b6e1326",
+    "semantic_hash": ""
+  },
+  "app/database.py": {
+    "mtime": 1796697241.0,
+    "seen": 1796914303.3626356,
+    "ast_hash": "615eae6124f4843ae30487d8f787f8b1",
+    "semantic_hash": ""
+  },
+  "app/main.py": {
+    "mtime": 1796702955.0,
+    "seen": 1796914303.3626356,
+    "ast_hash": "6cd87a87f8d0907b176ae84eca135581",
+    "semantic_hash": ""
+  },
+  "app/models.py": {
+    "mtime": 1796914159.141787,
+    "seen": 1796914303.3626356,
+    "ast_hash": "950938704f14d98348f79169bb0ceb84",
+    "semantic_hash": ""
+  },
+  "app/routers/__init__.py": {
+    "mtime": 1796697376.0,
+    "seen": 1796914303.3626356,
+    "ast_hash": "9bce153eee233da238d51e5eb7ae6b8e",
+    "semantic_hash": ""
+  },
+  "app/routers/auth_router.py": {
+    "mtime": 1796697376.0,
+    "seen": 1796914303.3626356,
+    "ast_hash": "11ccebf77d08e9ef03afdc1d25b0bbf6",
+    "semantic_hash": ""
+  },
+  "app/routers/faq_router.py": {
+    "mtime": 1796697376.0,
+    "seen": 1796914303.3626356,
+    "ast_hash": "398b91528a420831c72583e3e235598e",
+    "semantic_hash": ""
+  },
+  "app/routers/handover_router.py": {
+    "mtime": 1796697376.0,
+    "seen": 1796914303.3626356,
+    "ast_hash": "1f5f900320333da8f5109b09719142e1",
+    "semantic_hash": ""
+  },
+  "app/routers/mapping_router.py": {
+    "mtime": 1796702955.0,
+    "seen": 1796914303.3626356,
+    "ast_hash": "734b74dc523db990275b14ae81a86d2b",
+    "semantic_hash": ""
+  },
+  "app/routers/oa_direct_router.py": {
+    "mtime": 1796700222.0,
+    "seen": 1796914303.3626356,
+    "ast_hash": "805d25e35f88b6b3aba076c5944d81c7",
+    "semantic_hash": ""
+  },
+  "app/routers/oa_router.py": {
+    "mtime": 1796914159.154255,
+    "seen": 1796914303.3626356,
+    "ast_hash": "855eadda70832ef1bf29dfca19fb4c97",
+    "semantic_hash": ""
+  },
+  "app/routers/webhook_router.py": {
+    "mtime": 1796914159.1484926,
+    "seen": 1796914303.3626356,
+    "ast_hash": "70fc4acc764b22b180a7cbd930d4bcc6",
+    "semantic_hash": ""
+  },
+  "app/routers/zns_router.py": {
+    "mtime": 1796697376.0,
+    "seen": 1796914303.3626356,
+    "ast_hash": "8770877a7efae057bb23d9241950b7ad",
+    "semantic_hash": ""
+  },
+  "app/schemas.py": {
+    "mtime": 1796914159.1435513,
+    "seen": 1796914303.3626356,
+    "ast_hash": "50f70a962c13959281f61de9d119496d",
+    "semantic_hash": ""
+  },
+  "app/services/__init__.py": {
+    "mtime": 1796697320.0,
+    "seen": 1796914303.3626356,
+    "ast_hash": "23a75f3546a1be4d7a76fd6cb3568864",
+    "semantic_hash": ""
+  },
+  "app/services/ai_local.py": {
+    "mtime": 1796887551.6498432,
+    "seen": 1796914303.3626356,
+    "ast_hash": "341b07b121332e1f7a8a0565766b72a9",
+    "semantic_hash": ""
+  },
+  "app/services/chatbot_service.py": {
+    "mtime": 1796702955.0,
+    "seen": 1796914303.3626356,
+    "ast_hash": "d38824fab01aaa55015bb84325b05cae",
+    "semantic_hash": ""
+  },
+  "app/services/mapping_service.py": {
+    "mtime": 1796702904.0,
+    "seen": 1796914303.3626356,
+    "ast_hash": "c512fd17ba9cb9fdf7bdc19dc5a3e84e",
+    "semantic_hash": ""
+  },
+  "app/services/oa_direct_service.py": {
+    "mtime": 1796700222.0,
+    "seen": 1796914303.3626356,
+    "ast_hash": "3f3519d9d58c475c1a0097aea7f8c6fb",
+    "semantic_hash": ""
+  },
+  "app/services/qr_service.py": {
+    "mtime": 1796914159.1469834,
+    "seen": 1796914303.3626356,
+    "ast_hash": "0ec98826a8b79d9c8a600bf1e48c752c",
+    "semantic_hash": ""
+  },
+  "app/services/zalo_client.py": {
+    "mtime": 1796702904.0,
+    "seen": 1796914303.3626356,
+    "ast_hash": "88a9a77997404b398b2f57b1cd4d766b",
+    "semantic_hash": ""
+  },
+  "app/services/zns_service.py": {
+    "mtime": 1796697320.0,
+    "seen": 1796914303.3626356,
+    "ast_hash": "bb39525e8af041bfa43262b364167e27",
+    "semantic_hash": ""
+  },
+  "app/static/app.js": {
+    "mtime": 1796914234.7782393,
+    "seen": 1796914303.3626356,
+    "ast_hash": "07b30463e50f0893b264f1883b23f40c",
+    "semantic_hash": ""
+  },
+  "app/static/styles.css": {
+    "mtime": 1796914234.7762153,
+    "seen": 1796914303.3626356,
+    "ast_hash": "92e4056fc0c380efbecfd63c29dc33cf",
+    "semantic_hash": ""
+  },
+  "app/time_utils.py": {
+    "mtime": 1796697241.0,
+    "seen": 1796914303.3626356,
+    "ast_hash": "fe90df6aca22f6ba97f8e147b2258614",
+    "semantic_hash": ""
+  },
+  "install_autostart_24x7.ps1": {
+    "mtime": 1796699085.0,
+    "seen": 1796914303.3626356,
+    "ast_hash": "a958636b5e6a7633ff15d0d0f8e3983b",
+    "semantic_hash": ""
+  },
+  "run_service.py": {
+    "mtime": 1796699046.0,
+    "seen": 1796914303.3626356,
+    "ast_hash": "495715fedfb8003258929be5d8460e09",
+    "semantic_hash": ""
+  },
+  "start_gateway.ps1": {
+    "mtime": 1796697696.0,
+    "seen": 1796914303.3626356,
+    "ast_hash": "b15656a539cb382c0eb90f66edc8d6b4",
+    "semantic_hash": ""
+  },
+  "tests/__init__.py": {
+    "mtime": 1796697786.0,
+    "seen": 1796914303.3626356,
+    "ast_hash": "a470906523dfcad183715a0a18acef7b",
+    "semantic_hash": ""
+  },
+  "tests/conftest.py": {
+    "mtime": 1796697786.0,
+    "seen": 1796914303.3626356,
+    "ast_hash": "fd26d06fc1186a74c7a270cb2e003b79",
+    "semantic_hash": ""
+  },
+  "tests/test_gateway.py": {
+    "mtime": 1796914257.512941,
+    "seen": 1796914303.3626356,
+    "ast_hash": "96fcb57ecf446915fac147df0d2cc790",
+    "semantic_hash": ""
+  },
+  ".agents/rules/zalo_oa_gateway_rules.md": {
+    "mtime": 1796698053.0,
+    "seen": 1796914303.3626356,
+    "ast_hash": "4616739ebd02a3bdb3d5a4d19724deca",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1796697409.0,
+    "seen": 1796914303.3626356,
+    "ast_hash": "a8b26b55cf8cdad7f5ca504c9bd6891f",
+    "semantic_hash": ""
+  },
+  "app/static/index.html": {
+    "mtime": 1796914234.7742198,
+    "seen": 1796914303.3626356,
+    "ast_hash": "3773a87f8dc22d85e5176e200460f10f",
+    "semantic_hash": ""
+  },
+  "docs/zalo_oa_zns_templates_checklist.md": {
+    "mtime": 1796696788.0,
+    "seen": 1796914303.3626356,
+    "ast_hash": "db7dcc81da40e41718727214d21f7a84",
+    "semantic_hash": ""
+  },
+  "requirements.txt": {
+    "mtime": 1796914159.1377969,
+    "seen": 1796914303.3626356,
+    "ast_hash": "df5bf4ccf7c91f2cd58ea7961115fa5d",
+    "semantic_hash": ""
+  },
+  "scripts/generate_a5_poster_pdf.py": {
+    "mtime": 1796914439.859448,
+    "seen": 1796914459.9259212,
+    "ast_hash": "86c431bff12a82db56ac4728520689bb",
+    "semantic_hash": ""
+  },
+  "docs/Poster_QR_Zalo_OA_A5.html": {
+    "mtime": 1796914447.6125143,
+    "seen": 1796914459.9259212,
+    "ast_hash": "ddc104bcfd539d51be8eda8f4011e0a4",
+    "semantic_hash": ""
+  },
+  "docs/Poster_QR_Zalo_OA_A5.pdf": {
+    "mtime": 1796914448.7171955,
+    "seen": 1796914459.9259212,
+    "ast_hash": "0f116ce6c97b41cc40652344912b6f92",
+    "semantic_hash": ""
+  }
+}
