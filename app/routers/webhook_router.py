@@ -52,10 +52,21 @@ async def zalo_webhook(
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="JSON payload không hợp lệ") from exc
 
     event_name = str(payload.get("event_name") or "").strip()
-    if not event_name and not x_zevent_signature:
+    handled_events = {"follow", "user_feedback", "user_submit_info", "user_send_text"}
+    if event_name not in handled_events:
         return {
             "ok": True,
-            "event_name": "ping",
+            "event_name": event_name or "ping",
+            "received_at_vn": format_vn_datetime(now_vn_naive()),
+        }
+
+    if not settings.zalo_webhook_secret:
+        # Allow Zalo Developers initial URL reachability check before ZALO_WEBHOOK_SECRET is configured,
+        # without executing any business logic or side effects.
+        return {
+            "ok": True,
+            "event_name": "bootstrap_ping",
+            "warning": "ZALO_WEBHOOK_SECRET chưa được cấu hình trên server.",
             "received_at_vn": format_vn_datetime(now_vn_naive()),
         }
 
