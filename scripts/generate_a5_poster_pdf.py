@@ -43,7 +43,7 @@ def _find_chromium_browser() -> Path | None:
     return None
 
 
-def build_poster_html(cfg: dict[str, str]) -> str:
+def build_poster_html(cfg: dict[str, str], address: str = "461 Sư Vạn Hạnh, Phường Hòa Hưng, TP. Hồ Chí Minh") -> str:
     """Build vibrant, full-bleed A5 (148mm x 210mm) HTML poster with embedded vector SVG QR."""
     facility = html.escape(cfg.get("facility_name") or settings.zalo_facility_name)
     oa_name = html.escape(cfg.get("oa_name") or settings.zalo_oa_name)
@@ -55,6 +55,7 @@ def build_poster_html(cfg: dict[str, str]) -> str:
         cfg.get("qr_standee_subtext")
         or "Nhận lịch hẹn khám, kết quả xét nghiệm & hỗ trợ CSKH miễn phí (0đ) ngay trên Zalo."
     )
+    address_esc = html.escape(address)
 
     svg_bytes, _, _ = render_qr_bytes(settings.zalo_oa_id, fmt="svg", scale=10)
     qr_data_uri = f"data:image/svg+xml;base64,{base64.b64encode(svg_bytes).decode('ascii')}"
@@ -451,8 +452,10 @@ def build_poster_html(cfg: dict[str, str]) -> str:
 
     <footer class="footer">
       <div class="footer-hotline">
-        <span>📞 Hotline hỗ trợ:</span>
-        <span class="hotline-num">{hotline}</span>
+        <div>
+          <div>📞 Hotline: <span class="hotline-num">{hotline}</span></div>
+          <div style="font-size:7.3pt;font-weight:500;color:rgba(255,255,255,0.9);margin-top:0.5mm;">📍 {address_esc}</div>
+        </div>
       </div>
       <div class="footer-oa">
         <strong>{oa_name}</strong>
