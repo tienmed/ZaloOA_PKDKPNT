@@ -13,6 +13,7 @@ from sqlalchemy.orm import Session
 from app.config import settings
 from app.models import FAQItem, HandoverTicket
 from app.services.ai_local import generate_local_medical_reply
+from app.services.google_sheet_service import push_event_to_google_sheet
 from app.services.mapping_service import handle_user_submit_info
 from app.services.oa_direct_service import touch_patient_interaction, upsert_patient_link
 from app.time_utils import format_vn_datetime, now_vn_naive
@@ -361,6 +362,15 @@ def handle_webhook_user_submit_info(
         }
 
     code_note = f" (Mã hồ sơ: {mapping_res['patient_code']})" if mapping_res.get("patient_code") else ""
+    sheet_sync = push_event_to_google_sheet(
+        event_type="user_submit_info",
+        zalo_user_id=zalo_user_id,
+        display_name=info_name or mapping_res.get("display_name") or "",
+        phone=str(mapping_res.get("phone") or ""),
+        patient_code=str(mapping_res.get("patient_code") or ""),
+        match_status=str(mapping_res.get("match_status") or "auto_mapped_phone"),
+        note="Khách đã bấm Chia sẻ SĐT Zalo",
+    )
     reply = (
         f"Cảm ơn Quý khách đã chia sẻ thông tin! Đã liên kết thành công hồ sơ bệnh nhân "
         f"với SĐT {mapping_res['phone']}{code_note} vào {settings.zalo_oa_name}. "
@@ -371,5 +381,6 @@ def handle_webhook_user_submit_info(
         "source": "user_submit_info",
         "handover_ticket_id": None,
         "mapping": mapping_res,
+        "google_sheet_sync": sheet_sync,
         "created_at_vn": format_vn_datetime(now),
     }

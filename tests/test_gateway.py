@@ -1357,3 +1357,63 @@ class TestFollowerSyncAndHISAutoMapping:
         assert sim["step1_follow"]["request_info_send"]["ok"] is True
         assert sim["step2_share_phone"] is not None
         assert sim["step2_share_phone"]["source"] == "user_submit_info"
+
+    def test_google_sheet_webhook_sync_skipped_and_pushed(
+        self,
+        monkeypatch: pytest.MonkeyPatch,
+    ) -> None:
+        from app.services import google_sheet_service
+
+        # 1) Skipped cleanly when GOOGLE_SHEET_WEBHOOK_URL is empty
+        monkeypatch.setattr(app_config.settings, "google_sheet_webhook_url", "")
+        res_skip = google_sheet_service.push_event_to_google_sheet(
+            event_type="user_submit_info",
+            zalo_user_id="z_gs_01",
+            display_name="Trần Minh Khoa",
+            phone="84901234567",
+        )
+        assert res_skip["ok"] is False
+        assert res_skip["skipped"] is True
+
+        # 2) Sends JSON payload with follow_redirects=True when configured
+        captured: dict[str, object] = {}
+
+        class _FakeResp:
+            status_code = 200
+
+        class _FakeClient:
+            def __init__(self, *args, **kwargs):
+                captured["follow_redirects"] = kwargs.get("follow_redirects")
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+            def post(self, url, json=None, headers=None):
+                captured["url"] = url
+                captured["json"] = json
+                return _FakeResp()
+
+        monkeypatch.setattr(
+            app_config.settings,
+            "google_sheet_webhook_url",
+            "https://script.google.com/macros/s/demo-exec/exec",
+        )
+        monkeypatch.setattr(app_config.settings, "google_sheet_webhook_secret", "gs-secret-123")
+        monkeypatch.setattr(google_sheet_service.httpx, "Client", _FakeClient)
+
+        res_ok = google_sheet_service.push_event_to_google_sheet(
+            event_type="user_submit_info",
+            zalo_user_id="z_gs_01",
+            display_name="Trần Minh Khoa",
+            phone="84901234567",
+            patient_code="BN2026001",
+            match_status="auto_mapped_phone",
+        )
+        assert res_ok["ok"] is True
+        assert captured["follow_redirects"] is True
+        assert captured["url"] == "https://script.google.com/macros/s/demo-exec/exec"
+        assert captured["json"]["phone"] == "84901234567"
+        assert captured["json"]["secret"] == "gs-secret-123"

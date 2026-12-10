@@ -15,6 +15,7 @@ from sqlalchemy.orm import Session
 
 from app.config import settings
 from app.models import AppSetting, OAFollowerCandidate
+from app.services.google_sheet_service import push_event_to_google_sheet
 from app.services.zalo_client import send_oa_cs_message, send_request_user_info
 from app.time_utils import format_vn_datetime, now_vn_naive
 
@@ -235,6 +236,16 @@ def handle_follow_event(
     db.commit()
     db.refresh(candidate)
 
+    sheet_sync = push_event_to_google_sheet(
+        event_type="follow",
+        zalo_user_id=effective_uid,
+        display_name=effective_name,
+        phone=candidate.shared_phone or "",
+        patient_code=candidate.matched_patient_code or "",
+        match_status=candidate.match_status,
+        note="Khách vừa bấm Quan tâm OA" + (" (đã gửi thẻ xin SĐT)" if auto_req_enabled else ""),
+    )
+
     return {
         "ok": True,
         "event_name": "follow",
@@ -246,6 +257,7 @@ def handle_follow_event(
         "request_info_title": cfg["follow_request_title"] if auto_req_enabled else None,
         "request_info_subtitle": cfg["follow_request_subtitle"] if auto_req_enabled else None,
         "request_info_send": request_info_send,
+        "google_sheet_sync": sheet_sync,
         "candidate_id": candidate.id,
         "received_at_vn": format_vn_datetime(now_vn),
     }

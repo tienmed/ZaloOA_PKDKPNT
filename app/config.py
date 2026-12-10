@@ -94,6 +94,8 @@ class Settings:
     default_cskh_password: str
 
     database_url: str
+    google_sheet_webhook_url: str
+    google_sheet_webhook_secret: str
 
     ai_local_enabled: bool
     ai_local_qwen_url: str
@@ -162,6 +164,8 @@ class Settings:
             default_cskh_username=_get_env(file_values, "DEFAULT_CSKH_USERNAME", "cskh").strip(),
             default_cskh_password=_get_env(file_values, "DEFAULT_CSKH_PASSWORD", "Cskh@2026").strip(),
             database_url=raw_db_url,
+            google_sheet_webhook_url=_get_env(file_values, "GOOGLE_SHEET_WEBHOOK_URL", "").strip(),
+            google_sheet_webhook_secret=_get_env(file_values, "GOOGLE_SHEET_WEBHOOK_SECRET", "").strip(),
             ai_local_enabled=_get_bool(file_values, "AI_LOCAL_ENABLED", True),
             ai_local_qwen_url=_get_env(
                 file_values,
