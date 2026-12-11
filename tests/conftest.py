@@ -43,6 +43,7 @@ def client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Generator[TestCli
     monkeypatch.setattr(app_config.settings, "zalo_hotline", "19001234")
     monkeypatch.setattr(app_config.settings, "zalo_webhook_secret", "pytest-webhook-secret-2026")
     monkeypatch.setattr(app_config.settings, "his_api_key", "pytest-his-api-key-2026")
+    monkeypatch.setattr(app_config.settings, "google_sheet_webhook_url", "")
     monkeypatch.setattr(app_config.settings, "zns_cost_transaction_vnd", 250)
     monkeypatch.setattr(app_config.settings, "zns_cost_rating_vnd", 220)
     monkeypatch.setattr(app_config.settings, "zns_monthly_budget_vnd", 1_000_000)
