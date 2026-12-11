@@ -78,9 +78,9 @@
     "semantic_hash": ""
   },
   "app/routers/webhook_router.py": {
-    "mtime": 1796914159.1484926,
-    "seen": 1796914303.3626356,
-    "ast_hash": "70fc4acc764b22b180a7cbd930d4bcc6",
+    "mtime": 1796917254.4557183,
+    "seen": 1796949619.2450018,
+    "ast_hash": "4bd37a77d680d1b71f0ac52f5a3f6e83",
     "semantic_hash": ""
   },
   "app/routers/zns_router.py": {
@@ -210,9 +210,9 @@
     "semantic_hash": ""
   },
   "app/static/index.html": {
-    "mtime": 1796914234.7742198,
-    "seen": 1796914303.3626356,
-    "ast_hash": "3773a87f8dc22d85e5176e200460f10f",
+    "mtime": 1796916959.4649904,
+    "seen": 1796949619.2450018,
+    "ast_hash": "9749c89779a2c1d5b3306a3abc05d701",
     "semantic_hash": ""
   },
   "docs/zalo_oa_zns_templates_checklist.md": {
@@ -228,21 +228,21 @@
     "semantic_hash": ""
   },
   "scripts/generate_a5_poster_pdf.py": {
-    "mtime": 1796914439.859448,
-    "seen": 1796914459.9259212,
-    "ast_hash": "86c431bff12a82db56ac4728520689bb",
+    "mtime": 1796918200.6059873,
+    "seen": 1796949619.2450018,
+    "ast_hash": "0681f9188362175b87fdfba404ede508",
     "semantic_hash": ""
   },
   "docs/Poster_QR_Zalo_OA_A5.html": {
-    "mtime": 1796914447.6125143,
-    "seen": 1796914459.9259212,
-    "ast_hash": "ddc104bcfd539d51be8eda8f4011e0a4",
+    "mtime": 1796918213.8067203,
+    "seen": 1796949619.2450018,
+    "ast_hash": "292a734b2edc05edc857afbf771615df",
     "semantic_hash": ""
   },
   "docs/Poster_QR_Zalo_OA_A5.pdf": {
-    "mtime": 1796914448.7171955,
-    "seen": 1796914459.9259212,
-    "ast_hash": "0f116ce6c97b41cc40652344912b6f92",
+    "mtime": 1796918214.9977078,
+    "seen": 1796949619.2450018,
+    "ast_hash": "086eb3ae1f40de8771cf65e039738b14",
     "semantic_hash": ""
   },
   "api/index.py": {
@@ -261,6 +261,12 @@
     "mtime": 1796915385.7144535,
     "seen": 1796915654.8423128,
     "ast_hash": "00bb54aac9a9eb6ccae691808e7884ed",
+    "semantic_hash": ""
+  },
+  "docs/PROJECT_HANDOFF_PAUSED.md": {
+    "mtime": 1796949601.431221,
+    "seen": 1796949619.2450018,
+    "ast_hash": "e4175bdcade141858d5b14bdea682d28",
     "semantic_hash": ""
   }
 }
